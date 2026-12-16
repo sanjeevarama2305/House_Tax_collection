@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA | Property Tax Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">N</span><span>NEXORA <span class="brand-light">Property Tax</span></span></a>
+    <nav id="mainNav" class="hidden">
+      <a href="#home" class="active">Home</a><a href="#property">Property</a><a href="#assessment">Assessment</a><a href="#payment">Payment</a>
+    </nav>
+    <div class="top-actions"><span class="service-tag">MUNICIPAL SERVICES</span><button id="logoutBtn" class="text-btn hidden">Sign out</button></div>
+  </header>
+
+  <main class="container">
+    <section id="authView" class="auth-layout">
+      <div class="auth-intro">
+        <p class="eyebrow">DIGITAL MUNICIPAL SERVICES</p>
+        <h1>Property tax services, <span>made simpler.</span></h1>
+        <p>Access property records, view tax assessments and manage municipal tax payments through one secure service portal.</p>
+        <div class="trust-points"><span>✓ Property services</span><span>✓ Tax assessment</span><span>✓ Payment records</span></div>
+      </div>
+      <section class="panel auth-panel">
+        <div class="auth-tabs">
+          <button class="auth-tab selected" data-role="citizen">Citizen Login</button>
+          <button class="auth-tab" data-role="officer">Office Login</button>
+        </div>
+        <h2 id="authTitle">Welcome back</h2>
+        <p class="muted" id="authSubtitle">Sign in to access your property tax account.</p>
+        <form id="loginForm">
+          <label for="username">Username</label><input id="username" autocomplete="username" placeholder="Enter username" required>
+          <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+          <button class="primary-btn full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch" id="registerPrompt">New citizen? <button id="showRegister" class="inline-link">Create an account</button></p>
+        <form id="registerForm" class="hidden">
+          <label for="newName">Full name</label><input id="newName" placeholder="Enter your full name">
+          <label for="newUsername">Choose username</label><input id="newUsername" placeholder="Create a username">
+          <label for="newPassword">Create password</label><input id="newPassword" type="password" placeholder="At least 6 characters">
+          <button class="primary-btn full" type="submit">Create citizen account</button>
+          <p class="auth-switch">Already registered? <button id="showLogin" type="button" class="inline-link">Sign in</button></p>
+        </form>
+        <p class="auth-note" id="authNote">Office access is for authorized municipal personnel only.</p>
+      </section>
+    </section>
+
+    <section id="citizenView" class="hidden">
+      <section class="welcome" id="home">
+        <div><p class="eyebrow">CITIZEN DASHBOARD</p><h1>Welcome, <span id="citizenName">Citizen</span></h1><p class="welcome-copy">Manage your property information, review your tax assessment and access payment services.</p></div>
+        <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="house"><div class="roof"></div><div class="home-body"><div class="window"></div><div class="door"></div></div></div><div class="ground"></div></div>
+      </section>
+
+      <section class="stats">
+        <article class="stat-card"><span class="stat-icon">⌂</span><div><p>My properties</p><strong id="propertyCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon">₹</span><div><p>Latest assessment</p><strong id="estimatedTotal">₹0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon">✓</span><div><p>Payments recorded</p><strong id="paymentCount">0</strong></div></article>
+      </section>
+
+      <section class="section-grid">
+        <section class="panel" id="property">
+          <div class="section-heading"><div><p class="eyebrow">PROPERTY INFORMATION</p><h2>Property details</h2></div></div>
+          <p class="muted">Enter the details of the property for tax assessment.</p>
+          <form id="propertyForm">
+            <label for="ownerName">Property owner name</label><input id="ownerName" required>
+            <label for="propertyId">Property ID</label><input id="propertyId" placeholder="Enter registered property ID" required>
+            <label for="address">Property address</label><textarea id="address" rows="2" required></textarea>
+            <div class="two-col">
+              <div><label for="area">Built-up area (sq. ft.)</label><input id="area" type="number" min="1" required></div>
+              <div><label for="rate">Applicable rate (₹ / sq. ft.)</label><input id="rate" type="number" min="0.01" step="0.01" value="5" required></div>
+            </div>
+            <button class="primary-btn full" type="submit">Submit property details <span>→</span></button>
+          </form>
+          <p class="small-note">The assessment formula and rate shown here are configurable sample values. Official deployment must use the applicable municipal rules.</p>
+        </section>
+
+        <section class="panel result-panel" id="assessment">
+          <div class="section-heading"><div><p class="eyebrow">ASSESSMENT</p><h2>Tax assessment</h2></div></div>
+          <p class="muted">Your assessment will be displayed after property details are submitted.</p>
+          <div class="amount-box"><span>Property tax payable</span><strong id="taxAmount">₹0.00</strong><small id="taxBasis">Awaiting property details</small></div>
+          <div class="detail-line"><span>Assessment status</span><strong id="assessmentStatus">Not submitted</strong></div>
+          <div class="detail-line"><span>Property ID</span><strong id="assessmentProperty">—</strong></div>
+          <button class="secondary-btn full" id="goPayment" disabled>Proceed to online payment →</button>
+        </section>
+      </section>
+
+      <section class="panel payment-panel" id="payment">
+        <div class="section-heading"><div><p class="eyebrow">PAYMENT SERVICES</p><h2>Online property tax payment</h2></div></div>
+        <div class="payment-content">
+          <div><p class="muted">Select a supported payment app to continue once the municipal payment gateway is connected.</p><div class="pay-total"><span>Amount payable</span><strong id="payAmount">₹0.00</strong></div></div>
+          <div class="payment-action">
+            <label>Choose payment app</label>
+            <div class="pay-options">
+              <button class="pay-option" data-provider="Google Pay" type="button"><span class="gpay-mark">G</span><span>Google Pay</span></button>
+              <button class="pay-option" data-provider="PhonePe" type="button"><span class="phonepe-mark">पे</span><span>PhonePe</span></button>
+            </div>
+            <button class="primary-btn full" id="payButton" disabled>Continue to payment <span>→</span></button>
+            <p class="gateway-note" id="gatewayNote">Payment gateway connection is required before accepting live payments.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-heading"><div><p class="eyebrow">ACCOUNT ACTIVITY</p><h2>My property and payment records</h2></div></div>
+        <div id="citizenRecords"><p class="empty-state">No property records available.</p></div>
+      </section>
+    </section>
+
+    <section id="officerView" class="hidden">
+      <section class="welcome officer-welcome"><div><p class="eyebrow">MUNICIPAL OFFICE</p><h1>Officer <span>workspace</span></h1><p class="welcome-copy">Review property submissions and monitor payment records available in this application.</p></div></section>
+      <section class="stats">
+        <article class="stat-card"><span class="stat-icon">⌂</span><div><p>Property submissions</p><strong id="officerPropertyCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon">₹</span><div><p>Total assessed value</p><strong id="officerTaxTotal">₹0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon">✓</span><div><p>Payment records</p><strong id="officerPaymentCount">0</strong></div></article>
+      </section>
+      <section class="panel history-panel"><div class="section-heading"><div><p class="eyebrow">RECORD MANAGEMENT</p><h2>Property submissions</h2></div></div><div id="officerProperties"></div></section>
+      <section class="panel history-panel"><div class="section-heading"><div><p class="eyebrow">TRANSACTION MONITORING</p><h2>Payment records</h2></div></div><div id="officerPayments"></div></section>
+      <p class="small-note">This browser-based version displays records stored in this browser only. A shared, secure database and role-based server authentication are required for actual municipal office use.</p>
+    </section>
+
+    <footer>NEXORA Property Tax Portal <span>Digital municipal property tax services</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
